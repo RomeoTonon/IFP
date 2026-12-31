@@ -20,7 +20,7 @@ IN FLIGHT : deux apps sur un seul site
    Il scanne le code et se laisse guider : son vol, le briefing animé, puis l'app.
    Le vol se copie tout seul pendant le briefing (15 à 35 Mo). Il autorise la position, puis touche « Entrer dans l'app ».
    Quand l'écran dit « Tout est prêt », le mode avion suffit.
-   Scanné la veille, le code montre un aperçu. Le suivi GPS démarre tout seul deux heures avant le départ, app ouverte.
+   Scanné la veille, l'app montre l'avion au départ et le temps restant. Le suivi GPS démarre tout seul deux heures avant le départ, app ouverte.
    Sur iPhone, gardez l'app là où elle a été préparée : Safari et l'écran d'accueil ont des mémoires séparées.
    Un iPad Wi-Fi seul n'a pas de GPS.
 

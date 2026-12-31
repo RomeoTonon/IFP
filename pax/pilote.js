@@ -96,4 +96,4 @@ const clic=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.vol)
 const open=premier=>{vu=true;if(box)return;api.quit();if(!f)f=F();if(!$('#pcss')){const s=document.createElement('style');s.id='pcss';s.textContent=css;document.head.append(s)}
   box=document.createElement('div');box.id='pil';box.tabIndex=-1;box.setAttribute('role','region');box.setAttribute('aria-label','Accueil des pilotes');box.onclick=clic;document.body.append(box);document.addEventListener('keydown',key);montre(!premier&&cur!=null?'code':'home');if(!premier)box.focus({preventScroll:true})};
 addEventListener('popstate',e=>{if(!box)return;$('#big')?.remove();const k=e.state?.pil||'home';if(k!==scr)montre(k==='code'&&cur==null?'home':k)});
-return{open,depose,isOpen:()=>!!box,used:()=>vu,links:(w,g)=>{f={...F(),...g};const r=api.route();return w==='brief'?briefLink(r,f):paxLink(r,f)}}};
+return{open,depose,libre:()=>scr==='home',isOpen:()=>!!box,used:()=>vu,links:(w,g)=>{f={...F(),...g};const r=api.route();return w==='brief'?briefLink(r,f):paxLink(r,f)}}};

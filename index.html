@@ -297,6 +297,9 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 20px))
 .avs button{width:100%;border:1px solid var(--trait);border-radius:14px;overflow:hidden;background:#fff;padding:0 0 12px;text-align:left;cursor:pointer;color:var(--ink);display:grid}.avs .ph{height:104px;background:center/cover;margin-bottom:10px;opacity:.5}.avs .oui .ph{opacity:1}.avs .oui{border-color:var(--brand)}.avs b{font:var(--dw) 21px/1.2 var(--display);padding:0 13px}.avs i{font-style:normal;font-size:15px;color:var(--muted);padding:2px 13px 0}.avs .oui i{color:var(--brand)}.avs button:hover{box-shadow:0 8px 22px #0a1f331f}
 .lot{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:18px}.lot li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}.lot img{width:100%;height:auto;border-radius:12px;display:block}.lot label{margin-top:0}.lot li>div{display:grid;gap:12px}.ds select{border:1px solid var(--trait);border-radius:11px;padding:12px 15px;font:17px/1.4 var(--text);min-height:54px;width:100%;background:#fff;color:var(--ink)}
 @media(max-width:560px){.lot li{grid-template-columns:minmax(0,1fr)}.av2 .bt{width:100%}.avs{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:0 20px 10px;scroll-padding-inline:20px}.avs li{scroll-snap-align:start}}
+
+.vgs{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}.vgs .vgo{margin-top:0}.vgs{margin-top:22px}.vg2 svg{color:#fff!important}.vg2{background:#0b2238a6!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.vg2:hover{background:#0b2238d9!important}
+.vk .px1{margin-top:10px;background:#fff;color:var(--b1);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px}
 </style></head>
 <body><div id="shell">
 <div class="bar" id="bar"><div class="in"><button id="b-acc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4l-6 6 6 6"/></svg><span data-en="My flights">Mes vols</span></button><div class="seg" id="modes" role="group" aria-label="Mode"><button data-m="creer" data-en="Edit">Modifier</button><button data-m="voir" data-en="Preview">Aperçu</button></div><div class="d"><button id="b-part" data-en="Link and QR">Lien et QR</button></div></div></div>
@@ -354,7 +357,7 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 20px))
 <div id="pack">
 <header class="hero" id="hero"><div class="im"></div>
 <div class="in"><div class="haut"><span class="wmk"><svg viewBox="-14 -14 28 28" aria-hidden="true"><path fill="currentColor" transform="rotate(45)" d="M0-13c1.6 0 2.2 3 2.2 5.5V-2L13 4v3L2.2 4.2V9l3.6 2.8v2L0 12.3l-5.800 1.500v-2L-2.200 9V4.200L-13 7V4L-2.200-2v-5.500C-2.200-10-1.600-13 0-13z"/></svg>In Flight Briefing</span><div class="lg" role="group" aria-label="Langue / Language"><button data-l="fr" lang="fr">FR</button><button data-l="en" lang="en">EN</button></div></div>
-<div class="ti"><p class="hi" id="h-hi"></p><h1 id="h-rt"></h1><p class="dt" id="h-dt"></p><button class="vgo" id="h-go"></button></div></div>
+<div class="ti"><p class="hi" id="h-hi"></p><h1 id="h-rt"></h1><p class="dt" id="h-dt"></p><div class="vgs"><button class="vgo" id="h-go"></button><a class="vgo vg2" id="h-px" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.500c1 0 1.500 1.500 1.500 3.500v3.500l8 4.500v2l-8-2.300v4l2.500 2v1.500L12 20.300l-4 .9v-1.500l2.500-2v-4L2.500 16v-2l8-4.500V6c0-2 .5-3.500 1.500-3.500z"/></svg><span data-en="Open in In flight PAX">Ouvrir dans In flight PAX</span></a></div></div></div>
 </header>
 
 <section class="tix" id="n-bil" aria-label="Billets"><ul class="row" id="tk"></ul><p class="nt" id="t-nt"></p></section>
@@ -3471,7 +3474,7 @@ function rendre() {
   $('ft-c').textContent = (mp ? monCredit(v) ? t(`Photo d'ouverture : ${monCredit(v)}. `, `Opening photo: ${monCredit(v)}. `) : '' : t(`Photo d'ouverture : ${credit(hk)}. `, `Opening photo: ${credit(hk)}. `)) + t('Photos de Wikimedia Commons et de Flickr, sous licence libre, recadrées.', 'Photos from Wikimedia Commons and Flickr, under free licences, cropped.') + ' ' + t('Voix du guide : voix de synthèse Supertonic 3.', 'Guide’s voice: Supertonic 3 synthetic voice.');
 
   /* app en vol */
-  $('l-a').href = v.paxUrl || lienPax(v, lang);
+  $('l-a').href = $('h-px').href = v.paxUrl || lienPax(v, lang);
   $('l-p').textContent = surSite ? t("L'app In flight PAX connaît déjà votre route. Elle montre l'avion en 3D, l'heure d'arrivée et ce qu'il y a dehors, même en mode avion.", 'The In flight PAX app already knows your route. It shows the aircraft in 3D, the arrival time and what is outside, even in flight mode.')
     : t("L'app In flight PAX connaît déjà votre route. Elle la rejoue en 3D, depuis le hublot ou le cockpit. Pour suivre le vrai vol au GPS, demandez au pilote la version installée.", 'The In flight PAX app already knows your route. It plays it in 3D, from the window or the cockpit. To follow the real flight by GPS, ask the pilot for the installed version.');
   $('l-o').innerHTML = (surSite ? t([['Au sol, avec du réseau', 'Ouvrez l’app et touchez « Préparer le vol ».'], ['Attendez « Vol prêt »', 'La carte et les anecdotes sont alors dans le téléphone.'], ['Mode avion', 'Laissez l’app ouverte, près d’une vitre.']], [['On the ground, with a network', 'Open the app and tap “Préparer le vol”.'], ['Wait for “Vol prêt”', 'The map and the stories are then on your phone.'], ['Flight mode', 'Leave the app open, close to a window.']])
@@ -3593,13 +3596,20 @@ function decoder(h) {
   return {lang: q[13] ? 'en' : 'fr', v: {W: {dep: s(q[0]).slice(0, 4), dest: s(q[1]).slice(0, 4), dateText: texteDe(s(q[2])), etd: s(q[3]).slice(0, 5), dist: +q[15] + 'NM', avgWind: q[14] ? `(${s(q[14]).split('/')[0]}°/${s(q[14]).split('/')[1]})` : '', type: ''}, T,
     av: Object.hasOwn(AVIONS, q[4]) ? q[4] : 'AUTRE', reg: s(q[5]).slice(0, 12), ec, pil: s(q[7]).slice(0, 60), pax: (Array.isArray(q[8]) ? q[8] : ['Passager']).slice(0, 8).map(x => s(x).slice(0, 60)), rdv: +q[9] || 0, lieu: q[10] ? s(q[10]) : ECOLES[ec].lieu, mot: q[11] ? s(q[11]) : MOT, ti: q[12] ? s(q[12]).slice(0, 80) : '', ex: ''}};
 }
-/* route pour In flight PAX : mêmes points, même avion, même langue */
+/* vol pour In flight PAX : route, avion, langue, puis d=départ, m=rendez-vous (minutes avant), u=lieu, p=pilote, n=prénoms */
 const PAX_AV = {DA40:'da40', DA42:'da42', SONACA:'s200', PA28:'pa28', PA38:'pa38', DR400:'dr40', EXTRA:'xa', PA18:'pa18', SV4:'sv4'};
 function routePax(v, lang) {
   const W = v.W, P = v.T.filter(p => !p.mk), pre = p => { let b = null, d = 2.5; for (const l of LIEUX) { const x = dist(p, {lat: l[1], lon: l[2]}); if (x < d) { d = x; b = l[0]; } } return b ? b.replace(/ \(.*| et .*/, '').replace(/^(Château de|Base aérienne de|Abbaye de|Monastère de|Ascenseur de|Jardins d'|Grottes de|Lacs de l') ?/, '') : ''; };
   const pt = (p, i) => { const c = i === 0 ? W.dep : i === P.length - 1 ? W.dest : ''; return c && NAV[c] && !/^(EDRE|EHLV)$/.test(c) ? c : `${p.lat.toFixed(4)}_${p.lon.toFixed(4)}_${encodeURIComponent((c || p.nom || pre(p)).slice(0, 14))}`; };
   const vit = P.map(p => p.gs).filter(Boolean), kt = v.kt || (vit.length ? Math.round(vit.reduce((a, b) => a + b) / vit.length) : 0), ft = Math.max(...v.T.map(p => p.alt));
-  return 'r=' + P.map(pt).join(';') + (PAX_AV[v.av] ? '&a=' + PAX_AV[v.av] : '') + (v.reg ? '&i=' + encodeURIComponent(v.reg) : '') + (kt ? '&k=' + kt : '') + (ft ? '&h=' + ft : '') + '&l=' + lang;
+  return 'r=' + P.map(pt).join(';') + (PAX_AV[v.av] ? '&a=' + PAX_AV[v.av] : '') + (v.reg ? '&i=' + encodeURIComponent(v.reg) : '') + (kt ? '&k=' + kt : '') + (ft ? '&h=' + ft : '') + '&l=' + lang + volPax(v);
+}
+function volPax(v) {
+  const E = encodeURIComponent, un = x => String(x || '').replace(/\s+/g, ' ').trim(); let s = '';
+  try { const d = Math.round(+vue(v).d0 / 6e4); if (d > 0) s += '&d=' + d.toString(36) + '&m=' + Math.max(0, Math.min(240, v.rdv || 0)); } catch (e) {}
+  const n = (v.pax || []).map(un).filter(x => x && !/^(passager|passenger)( \d+)?$/i.test(x)).map(x => x.split(' ')[0].replace(/,/g, '')).slice(0, 8);
+  if (un(v.lieu)) s += '&u=' + E(un(v.lieu).slice(0, 90)); if (un(v.pil)) s += '&p=' + E(un(v.pil).slice(0, 40)); if (n.length) s += '&n=' + E(n.join(','));
+  return s;
 }
 const surSite = (() => { try { return window.top === window && /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname); } catch (e) { return false; } })();
 /* sur un site : la page des pilotes à la racine, celle des passagers dans vol/ */
@@ -3894,7 +3904,7 @@ function accueil() {
   const v0 = Date.now() - 36e5, der = Object.keys(B).map(id => { const C = vue(B[id]); return {id, v: B[id], C, f: +C.d0 + C.end * 6e4}; }), av = der.filter(x => x.f > v0).sort((a, b) => a.f - b.f), pa = der.filter(x => x.f <= v0).sort((a, b) => b.f - a.f);
   const carte1 = ({id, v, C}, p) => `<li class="vk ${v.ec === 'bas' ? 'bas' : ''}"><div class="ph" style="background-image:url(&quot;${esc(maPhoto(v) || IMG[AVIONS[v.av].photo || 'wing'])}&quot;)"><span>${esc(new Intl.DateTimeFormat(loc(), {weekday:'short', day:'numeric', month:'short', timeZone: C.z}).format(C.d0))}</span>${B[id] ? '' : `<span class="xp">${t('Exemple', 'Example')}</span>`}</div>
     <div class="cx"><h3>${esc(C.titre)}</h3><p>${t('Départ', 'Departure')} ${hm(C.d0, C.z)}, ${esc(avion(v.av).nom)}${v.reg ? ' ' + esc(v.reg) : ''}</p><p>${esc(v.pax.map(n => nomP(n).split(' ')[0]).join(', '))}</p>
-    <button class="bt go" data-qr="${id}">${trait(IQR, 24)}${t('Lien et QR passagers', 'Passenger link and QR')}</button><div class="pt2"><button class="tl" data-o="${id}">${t('Modifier', 'Edit')}</button><button class="tl" data-vo="${id}">${t('Voir comme un passager', 'See as a passenger')}</button></div></div></li>`;
+    <button class="bt go" data-qr="${id}">${trait(IQR, 24)}${t('Lien et QR passagers', 'Passenger link and QR')}</button><a class="bt px1" href="${esc(lienPax(v, lang))}" target="_blank" rel="noopener">${trait(AV, 24)}${t('Ouvrir dans In flight PAX', 'Open in In flight PAX')}</a><div class="pt2"><button class="tl" data-o="${id}">${t('Modifier', 'Edit')}</button><button class="tl" data-vo="${id}">${t('Voir comme un passager', 'See as a passenger')}</button></div></div></li>`;
   const ex = Object.keys(X).map(id => ({id, v: X[id], C: vue(X[id])}));
   $('li').innerHTML = (der.length ? av.map(x => carte1(x)).join('') : '') + `<li class="vk vide"><button id="b-new">${trait('M12 4v16M4 12h16', 34)}<b>${der.length ? t('Nouveau vol', 'New flight') : t('Ton premier vol', 'Your first flight')}</b><span>${t('Tape la route, ou importe le navlog.', 'Type the route, or import the navlog.')}</span></button></li>`;
   $('a-pa').hidden = !pa.length; $('l-pa').innerHTML = pa.map(x => carte1(x)).join(''); $('l-ex').innerHTML = ex.map(x => carte1(x)).join('');
