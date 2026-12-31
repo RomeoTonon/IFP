@@ -1,16 +1,16 @@
 // Silhouettes originales et simplifiées, une par architecture. Dimensions en mètres.
 // t : fuselage, s : envergure, b : hauteur de l'aile, tail T ou C, eng : hélices [x,y,z,rayon]
 window.AVIONS={
- jet:{n:"Jet d'affaires",g:'Autres',kt:270,ft:26000,jet:1,s:15.9,seat:[.75,.35,2.1]},
  da40:{n:'DA40, quadriplace',g:'New CAG',kt:125,ft:3000,L:8,s:11.6,b:-.42,r:.6,tail:'T',seats:4,f:"Cet avion est conçu en Autriche. Sa cellule est en matériaux composites, comme celle d'un planeur."},
+ pa28:{n:'PA-28 Warrior, quadriplace',g:'Brussels Aviation School',kt:105,ft:2500,L:7.3,s:10.7,b:-.5,r:.6,tail:'C',roof:1,seats:4,f:"La famille PA-28 vole depuis 1960. Des dizaines de milliers d'exemplaires sont sortis d'usine."},
  da42:{n:'DA42, bimoteur',g:'New CAG',kt:150,ft:5000,L:8.6,s:13.4,b:-.42,r:.6,tail:'T',twin:1,seats:4,f:"Avec deux moteurs, il sert à former les futurs pilotes de ligne au vol aux instruments."},
  s200:{n:'Sonaca 200, biplace',g:'New CAG',kt:110,ft:2500,L:7,s:9.1,b:-.45,r:.56,tail:'C',seats:2,f:"Cet avion école est belge. Il a été développé par Sonaca, dont le siège se trouve à Gosselies."},
  xa:{n:'Extra 330LX, voltige',g:'New CAG',kt:165,ft:3000,L:6.9,s:8,b:-.22,r:.5,tail:'C',tw:1,seats:2,long:1,f:"Cet avion allemand est fait pour la voltige. L'école l'utilise aussi pour apprendre à sortir des positions inhabituelles."},
- pa28:{n:'PA-28 Warrior, quadriplace',g:'Brussels Aviation School',kt:105,ft:2500,L:7.3,s:10.7,b:-.5,r:.6,tail:'C',roof:1,seats:4,f:"La famille PA-28 vole depuis 1960. Des dizaines de milliers d'exemplaires sont sortis d'usine."},
  pa38:{n:'PA-38 Tomahawk, biplace',g:'Brussels Aviation School',kt:95,ft:2500,L:7,s:10.4,b:-.45,r:.56,tail:'T',seats:2,f:"Piper a consulté des instructeurs pour dessiner cet avion école, à la fin des années 1970."},
  dr40:{n:'DR400, quadriplace',g:'Brussels Aviation School',kt:115,ft:2500,L:7,s:8.7,b:-.48,r:.58,tail:'C',crank:1,seats:4,f:"Il est construit en bois et en toile, près de Dijon."},
  pa18:{n:'PA-18, aile haute',g:'Brussels Aviation School',kt:80,ft:1500,L:6.9,s:10.7,b:.68,r:.46,tail:'C',tw:1,high:1,roof:1,seats:2,f:"Pilote et passager y sont assis l'un derrière l'autre. Il se pose sur des terrains très courts."},
- sv4:{n:'Stampe SV-4, biplan',g:'Brussels Aviation School',kt:75,ft:1500,L:7,s:8.4,b:-.4,r:.48,tail:'C',tw:1,bi:1,seats:2,f:"Ce biplan belge est né à Anvers dans les années 1930. On y vole à l'air libre."}
+ sv4:{n:'Stampe SV-4, biplan',g:'Brussels Aviation School',kt:75,ft:1500,L:7,s:8.4,b:-.4,r:.48,tail:'C',tw:1,bi:1,seats:2,f:"Ce biplan belge est né à Anvers dans les années 1930. On y vole à l'air libre."},
+ jet:{n:"Jet d'affaires",g:'Autres',kt:270,ft:26000,jet:1,s:15.9,seat:[.75,.35,2.1]}
 };
 window.modele=c=>{const PI=Math.PI,T=[],props=[];
  const tri=(a,b,c,k)=>{const u=b.map((v,i)=>v-a[i]),v=c.map((q,i)=>q-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;for(const p of[a,b,c])T.push(...p,n[0]/l,n[1]/l,n[2]/l,k)},quad=(a,b,c,d,k)=>{tri(a,b,c,k);tri(a,c,d,k)};

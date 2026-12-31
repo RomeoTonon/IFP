@@ -478,7 +478,7 @@ const veille=()=>{const pret=()=>src==='pret'&&secure&&!alps&&!guide.isOpen()&&!
 $('#demo').onclick=()=>{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;liveS=null;waiting=false;if(!shared&&!conf.trip)save('follow',false);$('#ready').hidden=true;startDemo(.02);step(0);info()};
 $('#unit').onclick=()=>{metric=!metric;save('metric',metric);lab()};$('#fast').onclick=()=>{speed=speed===1?20:1;lab()};
 $('#scrub').oninput=e=>{const k=e.target.value/1000*route.km;simT+=(k-simKm)/(conf.kt*1.852)*3.6e6;simKm=k;info()};
-$('#route').value=conf.r;$('#reg').value=conf.reg||'';$('#av').innerHTML=['New CAG','Brussels Aviation School','Autres'].map(g=>`<optgroup label="${g}">${Object.entries(AVIONS).filter(a=>a[1].g===g).map(a=>`<option value="${a[0]}">${esc(a[1].n)}</option>`).join('')}</optgroup>`).join('');$('#av').value=conf.av=AVIONS[conf.av]?conf.av:'da40';
+$('#route').value=conf.r;$('#reg').value=conf.reg||'';$('#av').innerHTML=Object.entries(AVIONS).map(a=>`<option value="${a[0]}">${esc(a[1].n)}</option>`).join('');$('#av').value=conf.av=AVIONS[conf.av]?conf.av:'da40';
 $('#av').onchange=()=>{const c=AVIONS[conf.av=$('#av').value];$('#kt').value=conf.kt=c.kt;$('#ft').value=conf.ft=c.ft;saveC();winPath();if(view.m==='hublot')shade=0;info()};$('#reg').onchange=()=>{conf.reg=$('#reg').value.trim().toUpperCase().slice(0,10);saveC();info()};
 $('[data-p=voir]').onclick=e=>{const d=e.target.closest('[data-i]');if(d)showCard(see[d.dataset.i])};
 $('#kt').value=conf.kt;$('#ft').value=conf.ft;
