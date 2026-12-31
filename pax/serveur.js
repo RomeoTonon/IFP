@@ -2,7 +2,7 @@
 // node serveur.js EBAW LFMD      puis, sur le Wi-Fi de l'avion : http://<adresse affichée>:8080
 const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'),dgram=require('dgram');
 const route=process.argv.slice(2).join(' ').toUpperCase(),PORT=+process.env.PORT||8080,clients=new Set();
-const F={'/':'index.html','/index.html':'index.html','/data.js':'data.js','/facts.js':'facts.js','/pois.js':'pois.js','/avions.js':'avions.js','/qr.js':'qr.js','/fond.js':'fond.js','/sol.js':'sol.js','/sol0.js':'sol0.js','/pilote.js':'pilote.js','/guide.js':'guide.js','/routes.js':'routes.js','/briefing.js':'briefing.js','/app.js':'app.js','/outfit.woff2':'outfit.woff2','/icone-192.png':'icone-192.png'};
+const F={'/':'index.html','/index.html':'index.html','/data.js':'data.js','/facts.js':'facts.js','/pois.js':'pois.js','/avions.js':'avions.js','/qr.js':'qr.js','/fond.js':'fond.js','/sol.js':'sol.js','/sol0.js':'sol0.js','/pilote.js':'pilote.js','/guide.js':'guide.js','/navlog.js':'navlog.js','/routes.js':'routes.js','/briefing.js':'briefing.js','/app.js':'app.js','/outfit.woff2':'outfit.woff2','/icone-192.png':'icone-192.png'};
 http.createServer((q,r)=>{const u=q.url.split('?')[0];
   if(u==='/stream'){r.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache'});r.write('retry: 2000\n\n');if(route)r.write(`data: ${JSON.stringify({route})}\n\n`);clients.add(r);q.on('close',()=>clients.delete(r));return}
   if(/^\/(carte|sol)\/[0-9A-Za-z_]+\.webp$/.test(u)){const f=path.join(__dirname,u.slice(1));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':'image/webp','Cache-Control':'max-age=86400'});return fs.createReadStream(f).pipe(r)}

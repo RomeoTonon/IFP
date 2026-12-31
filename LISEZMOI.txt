@@ -11,8 +11,8 @@ IN FLIGHT : deux apps sur un seul site
    Gardez les noms de dossiers : les deux apps se retrouvent grâce à eux.
 
 2. LE PILOTE
-   Il ouvre l'adresse du site et touche « Préparer un vol ». Route tapée (EBCI Dinant EBNM EBCI) ou fichier ForeFlight :
-   dans ForeFlight, Send To, partager le fichier FPL, Enregistrer dans Fichiers.
+   Il ouvre l'adresse du site et touche « Préparer un vol ». Route tapée (EBCI Dinant EBNM EBCI) ou navlog ForeFlight :
+   PDF ou .fpl, choisi avec « Importer un navlog ForeFlight » ou glissé sur la page depuis un ordinateur.
    « Créer le code QR » donne le code et le lien de ce vol. Chaque pilote garde ses vols sur son propre appareil.
    Les liens contiennent les prénoms, la date et le lieu : seulement pour vos passagers.
 

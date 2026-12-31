@@ -290,6 +290,13 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 20px))
 #brief button{border:0;min-height:44px;font:500 16px/1.2 var(--text);cursor:pointer}#brief h2{font:var(--dw) 27px/1.1 var(--display)}
 
 @media(max-width:520px){.dc{grid-template-columns:1fr!important;flex-direction:column;align-items:flex-start}.dc .bt{width:100%}.dc .q2{width:min(168px,56vw)}}
+
+/* tes avions */
+.av3{color:var(--muted);max-width:56ch;margin:-12px 0 20px}.av2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.av2 span{color:var(--muted);font-size:16px}
+.avs{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,168px),1fr));gap:14px}
+.avs button{width:100%;border:1px solid var(--trait);border-radius:14px;overflow:hidden;background:#fff;padding:0 0 12px;text-align:left;cursor:pointer;color:var(--ink);display:grid}.avs .ph{height:104px;background:center/cover;margin-bottom:10px;opacity:.5}.avs .oui .ph{opacity:1}.avs .oui{border-color:var(--brand)}.avs b{font:var(--dw) 21px/1.2 var(--display);padding:0 13px}.avs i{font-style:normal;font-size:15px;color:var(--muted);padding:2px 13px 0}.avs .oui i{color:var(--brand)}.avs button:hover{box-shadow:0 8px 22px #0a1f331f}
+.lot{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:18px}.lot li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}.lot img{width:100%;height:auto;border-radius:12px;display:block}.lot label{margin-top:0}.lot li>div{display:grid;gap:12px}.ds select{border:1px solid var(--trait);border-radius:11px;padding:12px 15px;font:17px/1.4 var(--text);min-height:54px;width:100%;background:#fff;color:var(--ink)}
+@media(max-width:560px){.lot li{grid-template-columns:minmax(0,1fr)}.av2 .bt{width:100%}.avs{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:0 20px 10px;scroll-padding-inline:20px}.avs li{scroll-snap-align:start}}
 </style></head>
 <body><div id="shell">
 <div class="bar" id="bar"><div class="in"><button id="b-acc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4l-6 6 6 6"/></svg><span data-en="My flights">Mes vols</span></button><div class="seg" id="modes" role="group" aria-label="Mode"><button data-m="creer" data-en="Edit">Modifier</button><button data-m="voir" data-en="Preview">Aperçu</button></div><div class="d"><button id="b-part" data-en="Link and QR">Lien et QR</button></div></div></div>
@@ -300,12 +307,15 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 20px))
 <div class="ab" id="a-bt"><button class="bt bl" id="a-im"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V2M5 7l5-5 5 5M2 14v6h16v-6"/></svg><span data-en="Import a navlog">Importer un navlog</span></button><button class="bt tr2" id="a-ro" data-en="Type a route">Taper une route</button></div><p class="msg" id="a-m" role="status"></p><button class="tl" id="a-mo"></button></div>
 <form class="pf" id="a-pf" autocomplete="off"><label><span data-en="Your name">Ton nom</span><input id="a-no" autocomplete="name" autocapitalize="words" placeholder="Prénom Nom"></label><div class="lb" data-en="Your school">Ton école</div><fieldset class="ecs"><label><input type="radio" name="aec" value="newcag" id="ae-n" checked><span>Air Academy New CAG</span></label><label><input type="radio" name="aec" value="bas" id="ae-b"><span>Brussels Aviation School</span></label></fieldset><button class="bt go" data-en="Open my page">Ouvrir ma page</button></form></div></div></header>
 <section class="ba"><div class="in"><h2 data-en="Your flights">Tes vols</h2><ul class="vks" id="li"></ul><p class="msg" id="m-s2" role="status"></p><details id="a-pa"><summary data-en="Past flights">Vols passés</summary><ul class="vks" id="l-pa"></ul></details></div></section>
+<section class="ba av0"><div class="in"><h2 data-en="Your aircraft">Tes avions</h2><p class="av3" data-en="Add your photos once. Each one becomes the default photo of its aircraft, in all your flights.">Ajoute tes photos une seule fois. Chacune devient la photo par défaut de son avion, dans tous tes vols.</p><div class="av2"><button class="bt go" id="av-a" data-en="Add my photos">Ajouter mes photos</button><span id="av-n"></span></div><p class="msg" id="av-m" role="status"></p><input id="i-ph2" type="file" accept="image/*" multiple hidden><ul class="avs" id="l-av"></ul></div></section>
 <section class="ba ld"><div class="in"><h2 data-en="Two links, two audiences">Deux liens, deux publics</h2><div class="dx">
 <div class="dc"><div class="q2" id="q-pi"></div><div><h3 data-en="For pilots">Pour les pilotes</h3><p data-en="This home page. Each pilot finds only their own flights here and creates the links for their own passengers.">Cette page d'accueil. Chaque pilote n'y trouve que ses vols, et crée les liens de ses propres passagers.</p><p class="ur" id="u-pi"></p><button class="bt" id="c-pi" data-en="Copy the pilot link">Copier le lien pilotes</button><small id="n-pi" data-en="Open it first from Claude's share menu, otherwise the others cannot see it.">Ouvre-la d'abord depuis le menu de partage de Claude, sinon les autres ne la voient pas.</small></div></div>
 <div class="dc b"><div class="q2 bi" aria-hidden="true"><svg viewBox="0 0 120 150"><rect x="8" y="6" width="104" height="138" rx="10" fill="#fff"/><path d="M8 16a10 10 0 0 1 10-10h84a10 10 0 0 1 10 10v14H8z" fill="var(--brand)"/><path d="M20 44h52M20 56h34" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M36 74h16v16H36zM68 74h16v16H68zM36 106h16v16H36z" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M68 106h6v6h-6zM80 116h6v6h-6zM58 92h5v5h-5zM58 78h4v4h-4zM80 102h5v5h-5z" fill="var(--ink)"/></svg></div><div><h3 data-en="For your passengers">Pour tes passagers</h3><p data-en="One link and one QR code per flight. They open only the briefing: the ticket, the guided tour and the safety rules. Never this page, nor your other flights.">Un lien et un code QR par vol. Ils n'ouvrent que le briefing : le billet, la visite guidée et la sécurité. Jamais cette page, ni tes autres vols.</p><p data-en="Tap “Passenger link and QR” on a flight to get them.">Touche « Lien et QR passagers » sur un vol pour les obtenir.</p></div></div></div></div></section>
 <section class="ba"><div class="in"><h2 data-en="Try it with an example">Essaie avec un exemple</h2><ul class="vks" id="l-ex"></ul></div></section></main>
 
 <dialog id="dq" aria-labelledby="dq-t"><form class="ds" id="f-pr" autocomplete="off"><button type="button" class="fx" id="dq-x" aria-label="Fermer">×</button><h2 id="dq-t" data-en="My profile">Mon profil</h2><p data-en="Filled in by itself on each new flight.">Repris tout seul sur chaque nouveau vol.</p><label><span data-en="Name">Nom</span><input id="f-no" autocomplete="name" autocapitalize="words"></label><div class="lb" data-en="School">École</div><fieldset class="ecs"><label><input type="radio" name="fec" value="newcag" id="fe-n" checked><span>Air Academy New CAG</span></label><label><input type="radio" name="fec" value="bas" id="fe-b"><span>Brussels Aviation School</span></label></fieldset><label><span data-en="Usual meeting point">Lieu de rendez-vous habituel</span><input id="f-li"></label><label><span data-en="Usual aircraft">Avion habituel</span><input id="f-re" autocapitalize="characters" spellcheck="false" placeholder="F-GUVM"></label><button class="bt go" style="margin-top:22px" data-en="Save">Enregistrer</button></form></dialog>
+
+<dialog id="dh" aria-labelledby="dh-t"><form class="ds" id="h-f" autocomplete="off"><button type="button" class="fx" id="dh-x" aria-label="Fermer">×</button><h2 id="dh-t" data-en="Which photo for which aircraft?">Quelle photo pour quel avion ?</h2><p data-en="Use photos you took yourself, or whose author has agreed.">Mets des photos que tu as prises, ou dont l'auteur est d'accord.</p><ul class="lot" id="h-l"></ul><p class="msg" id="h-m" role="alert"></p><button class="bt go" data-en="Save">Enregistrer</button><button type="button" class="tl" id="h-x" hidden data-en="Remove this photo">Retirer cette photo</button></form></dialog>
 
 <main id="atelier" hidden>
 <div class="at"><form id="f" autocomplete="off">
@@ -320,7 +330,7 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 20px))
 <section><h2 data-en="The aircraft">L'avion</h2><div class="fl" id="i-av" role="group" aria-label="Type d'avion"></div><p class="credit" id="c-av"></p>
 <label><span data-en="Registration">Immatriculation</span><input id="i-reg" autocapitalize="characters" spellcheck="false" placeholder="OO-…"></label><div class="pu" id="l-reg"></div>
 <label><span data-en="Pilot">Pilote</span><input id="i-pil"></label>
-<div class="lb"><span data-en="Your own photo">Ta propre photo</span><small data-en="It will be used for every flight with this registration. It stays on this device and in the HTML file: a link cannot carry a photo.">Elle servira à chaque vol avec cette immatriculation. Elle reste sur cet appareil et dans le fichier HTML : un lien ne transporte pas de photo.</small></div>
+<div class="lb"><span data-en="Your own photo">Ta propre photo</span><small data-en="Used by default for every flight with this registration. It travels in the HTML file, not in the link.">Elle sert par défaut à chaque vol avec cette immatriculation. Elle part avec le fichier HTML, pas avec le lien.</small></div>
 <div class="ph2"><img id="v-ph" alt="" hidden><button type="button" class="bt" id="b-ph"></button><button type="button" class="bt" id="b-phx" hidden data-en="Remove">Retirer</button><input id="i-ph" type="file" accept="image/*" hidden></div>
 <label id="z-cr" hidden><span data-en="Photo credit">Crédit photo</span><input id="i-cr" autocapitalize="words"><small data-en="Shown under the photo in the briefing.">Affiché sous la photo, dans le briefing.</small></label>
 <div id="z-jp" hidden><a class="lien" id="a-jp" target="_blank" rel="noopener"></a><small style="display:block" data-en="Those photos belong to their photographers. Ask them before you use one here.">Ces photos appartiennent à leurs photographes. Demande leur accord avant d'en mettre une ici.</small></div></section>
@@ -3313,8 +3323,10 @@ const PL = 'M0-13c1.6 0 2.2 3 2.2 5.5V-2L13 4v3L2.2 4.2V9l3.6 2.8v2L0 12.3l-5.80
 
 /* les photos du pilote, une par immatriculation, gardées dans cet appareil */
 const PHOTOS = (() => { try { return !EXPORT && JSON.parse(localStorage.getItem('in-flight-briefing.photos')) || {}; } catch (e) { return {}; } })();
-const maPhoto = v => v.photo || (L && !EXPORT ? '' : PHOTOS[v.reg]) || '';
-const monCredit = v => v.photo ? v.cr || '' : (PHOTOS['©'] || {})[v.reg] || '';
+const SITEP = {}, SITEC = {}; /* photos par défaut d'un site à soi, voir photos.js */
+const laMienne = v => L && !EXPORT ? '' : PHOTOS[v.reg] || '';
+const maPhoto = v => v.photo || laMienne(v) || SITEP[v.reg] || '';
+const monCredit = v => v.photo ? v.cr || '' : laMienne(v) ? (PHOTOS['©'] || {})[v.reg] || '' : SITEC[v.reg] || '';
 const legende = (v, A) => { const a = v.reg ? t(` Le vôtre est ${v.reg}.`, ` Yours is ${v.reg}.`) : '', P = t('Photo :', 'Photo:') + ' ' + credit(A.photo);
   return A.preg && A.preg === v.reg ? t(`Votre avion, ${v.reg}. `, `Your aircraft, ${v.reg}. `) + P : A.maison ? t(`${A.preg}, le même type d'avion, dans la même école.`, `${A.preg}, the same type, from the same school.`) + a + ' ' + P : t('Un autre avion du même type.', 'Another aircraft of the same type.') + a + ' ' + P; };
 const jet = r => /^(OO|F|D|PH|LX|G|HB)-[A-Z]{3,4}$/.test(r) && r !== 'OO-XYZ' ? 'https://www.jetphotos.com/registration/' + r : '';
@@ -3332,7 +3344,7 @@ function langue() {
   document.querySelectorAll('.lg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 function rendre() {
-  const v = V = courant(), W = v.W, A = avion(v.av), E = ECOLES[v.ec], mp = maPhoto(v);
+  const v = V = courant(), W = v.W, A = avion(v.av), E = ECOLES[v.ec], mp = maPhoto(v); if (!EXPORT) sonder(v.reg);
   langue(); document.body.classList.toggle('bas', v.ec === 'bas');
   const C = vue(v), {end, fin, boucle, phare, titre} = C; ({T, S, z, d0} = C);
   const alt = Math.max(...T.map(p => p.alt)), nmTot = parseFloat(W.dist) || T.reduce((s, p, i) => s + (i ? dist(T[i-1], p) : 0), 0);
@@ -3886,6 +3898,7 @@ function accueil() {
   const ex = Object.keys(X).map(id => ({id, v: X[id], C: vue(X[id])}));
   $('li').innerHTML = (der.length ? av.map(x => carte1(x)).join('') : '') + `<li class="vk vide"><button id="b-new">${trait('M12 4v16M4 12h16', 34)}<b>${der.length ? t('Nouveau vol', 'New flight') : t('Ton premier vol', 'Your first flight')}</b><span>${t('Tape la route, ou importe le navlog.', 'Type the route, or import the navlog.')}</span></button></li>`;
   $('a-pa').hidden = !pa.length; $('l-pa').innerHTML = pa.map(x => carte1(x)).join(''); $('l-ex').innerHTML = ex.map(x => carte1(x)).join('');
+  avions(); der.forEach(x => sonder(x.v.reg));
   const lp = basePilote(); $('q-pi').innerHTML = qrDe(lp).createSvgTag({scalable: true, margin: 2}); $('q-pi').querySelector('svg').setAttribute('aria-label', t('Code QR de la page des pilotes', 'QR code of the pilots’ page')); $('u-pi').textContent = lp.replace(/^https?:\/\//, '');
   $('n-pi').hidden = surSite; insec($('acc'));
 }
@@ -3902,6 +3915,79 @@ if (!EXPORT) {
   $('c-pi').onclick = () => copier($('c-pi'), basePilote());
 }
 let impNeuf = false;
+
+
+/* ---------- les photos des avions : une par immatriculation, utilisée par défaut dans tous les vols ----------
+   PHOTOS[immat] = image ; PHOTOS['©'][immat] = crédit ; PHOTOS['@'][immat] = date du dernier changement.
+   Gardées dans l'appareil et, sur Claude, dans l'espace privé du pilote. Sur un site à soi, le dossier photos/ sert de réglage par défaut pour tout le monde. */
+let colP = null;
+const LIM = 228000, moiP = r => (PHOTOS['@'] || {})[r] || 0, crP = r => (PHOTOS['©'] || {})[r] || '';
+const ecrirePhotos = () => { try { localStorage.setItem('in-flight-briefing.photos', JSON.stringify(PHOTOS)); return true; } catch (e) { return false; } };
+const envoyerPhoto = r => colP ? colP.doc(r).set(PHOTOS[r] ? {img: PHOTOS[r], cr: crP(r), maj: moiP(r)} : {suppr: 1, maj: moiP(r)}).then(() => true, () => false) : Promise.resolve(false);
+/* pose (ou retire, si u est vide) la photo d'une immatriculation */
+async function poserPhoto(r, u, cr) {
+  if (u) PHOTOS[r] = u; else delete PHOTOS[r]; (PHOTOS['©'] = PHOTOS['©'] || {})[r] = u ? cr || '' : ''; (PHOTOS['@'] = PHOTOS['@'] || {})[r] = Date.now();
+  const ici = ecrirePhotos(), la = await envoyerPhoto(r); return ici || la;
+}
+let attCr = 0; const crediter = (r, x) => { (PHOTOS['©'] = PHOTOS['©'] || {})[r] = x; (PHOTOS['@'] = PHOTOS['@'] || {})[r] = Date.now(); ecrirePhotos(); clearTimeout(attCr); attCr = setTimeout(() => envoyerPhoto(r), 900); };
+async function relierPhotos(db, id) {
+  try {
+    const c = db.doc('data/users/' + id + '/profil').collection('photos'), s = await c.get(); if (s.metadata.fromCache) return; colP = c; const la = {}; let ch = 0;
+    s.docs.forEach(d => { const r = d.data(), k = d.id; la[k] = r.maj || 0; if (la[k] <= moiP(k)) return; ch = 1; if (r.suppr) delete PHOTOS[k]; else if (/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(r.img)) PHOTOS[k] = r.img; else return; (PHOTOS['©'] = PHOTOS['©'] || {})[k] = String(r.cr || '').slice(0, 120); (PHOTOS['@'] = PHOTOS['@'] || {})[k] = la[k]; });
+    for (const k of new Set([...Object.keys(PHOTOS).filter(k => k.length > 1), ...Object.keys(PHOTOS['@'] || {})])) if (!(la[k] >= moiP(k)) || !(k in la)) { if (!moiP(k)) (PHOTOS['@'] = PHOTOS['@'] || {})[k] = Date.now(); await envoyerPhoto(k); }
+    if (ch) { ecrirePhotos(); if (L) return; if (mode === 'accueil') avions(); else if (mode === 'creer') { flotte(); resume(); } }
+  } catch (e) {}
+}
+/* réduit l'image jusqu'à ce qu'elle tienne dans le compte */
+async function reduire(f) {
+  const im = await createImageBitmap(f); let k = Math.min(1, 1280 / Math.max(im.width, im.height)), q = .84, u;
+  do { const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); u = c.toDataURL('image/jpeg', q); if (q > .64) q -= .1; else k *= .85; } while (u.length > LIM);
+  return u;
+}
+const enData = async u => { if (!u || /^data:/.test(u)) return u; try { return await reduire(await (await fetch(u)).blob()); } catch (e) { return ''; } };
+
+/* sur son propre site : photos/F-GUVM.jpg sert à tout le monde, passagers compris ; photos/credits.txt : « F-GUVM = Nom » */
+let creditsSite = null;
+function sonder(r) {
+  if (!surSite || !/^[A-Z0-9]{1,3}-?[A-Z0-9]{2,5}$/.test(r) || r in SITEP) return; SITEP[r] = '';
+  creditsSite = creditsSite || fetch(RACINE() + 'photos/credits.txt').then(x => x.ok ? x.text() : '').then(x => { for (const l of x.split('\n')) { const m = l.match(/^\s*([\w-]+)\s*[=:]\s*(.+?)\s*$/); if (m) SITEC[m[1].toUpperCase()] = m[2].slice(0, 120); } }, () => {});
+  const T3 = ['jpg', 'webp', 'png'], va = i => { if (i > 2) return; const im = new Image(), u = RACINE() + 'photos/' + r + '.' + T3[i]; im.onload = () => creditsSite.then(() => { SITEP[r] = u; clearTimeout(sonder.t); sonder.t = setTimeout(() => { if (L || mode === 'voir') { const y = scrollY; rendre(); scrollTo(0, y); } else if (mode === 'accueil') accueil(); else { flotte(); resume(); } }, 60); }); im.onerror = () => va(i + 1); im.src = u; }; va(0);
+}
+
+/* « Tes avions », sur l'accueil */
+const immats = () => { const F = FLOTTE[PRO.ec], o = [], vu = new Set(), met = (r, a) => { if (r && !vu.has(r)) { vu.add(r); o.push([r, a]); } }; for (const a in F) F[a].forEach(r => met(r, a)); for (const k of Object.keys(PHOTOS)) if (k.length > 1) met(k, connu(k)?.av || ''); return o.sort((a, b) => !!PHOTOS[b[0]] - !!PHOTOS[a[0]]); };
+function avions() {
+  const A = immats(), n = A.filter(([r]) => PHOTOS[r]).length; A.forEach(([r]) => sonder(r));
+  $('av-n').textContent = n ? t(n === 1 ? '1 avion a ta photo.' : `${n} avions ont ta photo.`, n === 1 ? '1 aircraft has your photo.' : `${n} aircraft have your photo.`) : t('Pour l’instant, chaque avion montre une photo du même type.', 'For now, each aircraft shows a photo of the same type.');
+  $('l-av').innerHTML = A.map(([r, a]) => { const p = PHOTOS[r] || SITEP[r], T1 = a ? avion(a).nom : ''; return `<li><button data-av1="${esc(r)}" class="${p ? 'oui' : ''}"><span class="ph" style="background-image:url(&quot;${esc(p || IMG[(AVIONS[a] || {}).photo || 'wing'])}&quot;)"></span><b>${esc(r)}</b><i>${esc(p ? t('Ta photo', 'Your photo') : T1)}</i></button></li>`; }).join('');
+}
+let LOT = [], cible = '';
+const devine = n => { const x = n.toUpperCase().replace(/[^A-Z0-9]/g, ''); for (const e in FLOTTE) for (const a in FLOTTE[e]) for (const r of FLOTTE[e][a]) if (x.includes(r.replace('-', ''))) return r; return ''; };
+async function recevoir(fs) {
+  $('av-m').textContent = t('Je prépare tes photos…', 'Preparing your photos…'); LOT = []; let ko = 0;
+  for (const f of fs) { try { LOT.push({u: await reduire(f), r: cible || devine(f.name), cr: ''}); } catch (e) { ko++; } }
+  cible = ''; $('av-m').textContent = ko ? t(`${ko} fichier(s) n'ont pas pu être lus. Essaie en JPEG ou en PNG.`, `${ko} file(s) could not be read. Try JPEG or PNG.`) : ''; if (LOT.length) lot();
+}
+function lot() {
+  const G1 = Object.keys(FLOTTE).sort(e => e === PRO.ec ? -1 : 1).map(e => [ECOLES[e].nom, Object.values(FLOTTE[e]).flat()]);
+  $('h-l').innerHTML = LOT.map((x, i) => { const su = x.r && !connu(x.r); return `<li><img src="${x.u}" alt=""><div><label><span>${t('Quel avion ?', 'Which aircraft?')}</span><select data-i="${i}" data-c="r"><option value="">${t('Choisis…', 'Choose…')}</option>${G1.map(([n, R]) => `<optgroup label="${esc(n)}">${R.map(r => `<option${r === x.r ? ' selected' : ''}>${r}</option>`).join('')}</optgroup>`).join('')}<option value="+"${su ? ' selected' : ''}>${t('Autre immatriculation', 'Other registration')}</option></select></label><input data-i="${i}" data-c="a" value="${esc(su ? x.r : '')}" ${su ? '' : 'hidden'} autocapitalize="characters" spellcheck="false" placeholder="OO-…" aria-label="${t('Immatriculation', 'Registration')}"><label><span>${t('Photo de', 'Photo by')}</span><input data-i="${i}" data-c="c" value="${esc(x.cr)}" autocapitalize="words" placeholder="${t('Nom du photographe', 'Name of the photographer')}"></label></div></li>`; }).join('');
+  $('h-m').textContent = ''; langue(); if (!$('dh').open) $('dh').showModal(); $('dh').scrollTop = 0;
+}
+if (!EXPORT) {
+  $('av-a').onclick = () => { cible = ''; $('i-ph2').multiple = true; $('i-ph2').click(); };
+  $('i-ph2').onchange = () => { const f = [...$('i-ph2').files]; $('i-ph2').value = ''; if (f.length) recevoir(f); };
+  $('l-av').onclick = e => { const b = e.target.closest('[data-av1]'); if (!b) return; const r = b.dataset.av1; if (!PHOTOS[r]) { cible = r; $('i-ph2').multiple = false; return $('i-ph2').click(); } LOT = [{u: PHOTOS[r], r, cr: crP(r), la: r}]; lot(); $('h-x').hidden = false; };
+  $('h-l').oninput = $('h-l').onchange = e => { const {i, c} = e.target.dataset, x = LOT[i]; if (!x) return; if (c === 'c') x.cr = e.target.value.trim(); if (c === 'a') x.r = e.target.value.trim().toUpperCase(); if (c === 'r') { const a = $('h-l').querySelector(`[data-c=a][data-i="${i}"]`); a.hidden = e.target.value !== '+'; x.r = a.hidden ? e.target.value : a.value.trim().toUpperCase(); if (!a.hidden) a.focus(); } };
+  $('dh-x').onclick = () => $('dh').close(); $('dh').onclick = e => { if (e.target === $('dh')) $('dh').close(); }; $('dh').addEventListener('close', () => { $('h-x').hidden = true; LOT = []; });
+  $('h-x').onclick = async () => { const r = LOT[0]?.la; if (r) await poserPhoto(r, ''); $('dh').close(); accueil(); };
+  $('h-f').onsubmit = async e => {
+    e.preventDefault(); const sans = LOT.filter(x => !x.r).length, R = LOT.map(x => x.r), dbl = R.find((r, i) => r && R.indexOf(r) !== i);
+    if (dbl) return $('h-m').textContent = t(`Deux photos portent ${dbl}. Garde une seule photo par avion.`, `Two photos are set to ${dbl}. Keep one photo per aircraft.`);
+    if (sans === LOT.length) return $('h-m').textContent = t('Choisis un avion pour au moins une photo.', 'Choose an aircraft for at least one photo.');
+    let ok = 0, plein = 0; for (const x of [...LOT]) { if (!x.r) continue; if (x.la && x.la !== x.r) await poserPhoto(x.la, ''); (await poserPhoto(x.r, x.u, x.cr)) ? ok++ : plein++; }
+    $('dh').close(); accueil(); $('av-m').textContent = plein ? t('Plus de place sur cet appareil : les dernières photos servent maintenant, mais ne seront pas gardées.', 'No room left on this device: the last photos work now but will not be kept.') : t(ok === 1 ? 'Photo gardée. Elle sert dans tous tes vols avec cet avion.' : `${ok} photos gardées. Elles servent dans tous tes vols avec ces avions.`, ok === 1 ? 'Photo saved. It is used in all your flights with this aircraft.' : `${ok} photos saved. They are used in all your flights with these aircraft.`) + (sans ? ' ' + t(`${sans} sans avion, laissée(s) de côté.`, `${sans} without an aircraft, left out.`) : '');
+  };
+}
 
 /* ---------- route tapée ---------- */
 const simple = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -3990,7 +4076,7 @@ async function relier() {
     const id = await user.id(); if (!id) return; const c = db.collection('data/users/' + id), s = await c.get(); if (s.metadata.fromCache) return; col = c;
     const la = {}; s.docs.forEach(d => { const r = JSON.parse(JSON.stringify(d.data())); if (d.id === 'profil') { la.profil = r.maj || 0; if (la.profil > PRO.maj) { lirePro(r); try { localStorage.setItem(CLEP, JSON.stringify(PRO)); } catch (e) {} } return; } la[d.id] = r.maj || 0; if (r.suppr) { if (B[d.id] && B[d.id].maj < r.maj) delete B[d.id]; } else if (valide(r) && !(B[d.id] && B[d.id].maj >= r.maj)) B[d.id] = {...r, photo: B[d.id]?.photo}; });
     for (const k in B) if (!(la[k] >= B[k].maj)) envoyer(k);
-    if (PRO.maj > (la.profil || 0)) garderPro(); local(); if (mode === 'accueil' && !L && !$('a-pf').contains(document.activeElement)) accueil(); if (mode === 'creer' && !L) { if (!$('f').contains(document.activeElement)) { remplir(); resume(); } }
+    if (PRO.maj > (la.profil || 0)) garderPro(); local(); relierPhotos(db, id); if (mode === 'accueil' && !L && !$('a-pf').contains(document.activeElement)) accueil(); if (mode === 'creer' && !L) { if (!$('f').contains(document.activeElement)) { remplir(); resume(); } }
   } catch (e) {}
 }
 
@@ -4073,7 +4159,7 @@ if (!EXPORT) {
     if (k === 'i-da' || k === 'i-he') { if ($('i-da').value && $('i-he').value) poserHeure(v, $('i-da').value, $('i-he').value); }
     if (k === 'i-kt') v.kt = +x || 0; if (k === 'i-ft') v.ft = +x || 0;
     if (v.src === 'saisie' && /^i-(kt|ft)$/.test(k)) calculer(v);
-    if (k === 'i-reg') { v.reg = x.trim().toUpperCase(); const c = connu(v.reg); if (c) { if (c.ec !== v.ec) ecole(v, c.ec); if (c.av !== v.av) avionDe(v, c.av); } flotte(1); } if (k === 'i-pil') v.pil = x.trim(); if (k === 'i-ti') v.ti = x.trim(); if (k === 'i-mot') v.mot = x.trim() || MOT; if (k === 'i-lieu') v.lieu = x.trim(); if (k === 'i-cr') { if (v.photo) v.cr = x.trim(); else { (PHOTOS['©'] ||= {})[v.reg] = x.trim(); garderPhotos(); } }
+    if (k === 'i-reg') { v.reg = x.trim().toUpperCase(); const c = connu(v.reg); if (c) { if (c.ec !== v.ec) ecole(v, c.ec); if (c.av !== v.av) avionDe(v, c.av); } flotte(1); } if (k === 'i-pil') v.pil = x.trim(); if (k === 'i-ti') v.ti = x.trim(); if (k === 'i-mot') v.mot = x.trim() || MOT; if (k === 'i-lieu') v.lieu = x.trim(); if (k === 'i-cr') { if (v.photo) v.cr = x.trim(); else if (laMienne(v)) crediter(v.reg, x.trim()); }
     if (e.target.name === 'ec') { ecole(v, x); if (!FLOTTE[x][v.av]) { const c = connu(v.reg); if (c) v.reg = ''; avionDe(v, Object.keys(FLOTTE[x])[0]); } flotte(1); }
     maj();
   });
@@ -4088,12 +4174,10 @@ if (!EXPORT) {
   $('b-dup').onclick = () => { const v = nu(courant()), id = nid(); B[id] = v; cur = id; garder(); remplir(); resume(); scrollTo(0, 0); };
   $('b-sup').onclick = () => { const x = $('b-sup'), id = cur; if (!B[id]) return; if (!x.dataset.ok) { x.dataset.ok = 1; x.textContent = t('Confirmer la suppression', 'Confirm deletion'); setTimeout(() => { if (x.dataset.ok) { delete x.dataset.ok; x.textContent = t('Supprimer ce briefing', 'Delete this briefing'); } }, 3500); return; }
     clearTimeout(pause); delete B[id]; cur = Object.keys(B)[0] || 'a'; if (col) { clearTimeout(file[id]); envois[id] = (envois[id] || Promise.resolve()).then(() => col.doc(id).set({suppr: 1, maj: Date.now()})).catch(() => {}); } local(); montrer('accueil'); scrollTo(0, 0); };
-  const garderPhotos = () => { try { localStorage.setItem('in-flight-briefing.photos', JSON.stringify(PHOTOS)); return true; } catch (e) { return false; } };
   $('b-ph').onclick = () => $('i-ph').click();
-  $('b-phx').onclick = () => { const v = courant(); delete v.photo; delete v.cr; delete PHOTOS[v.reg]; if (PHOTOS['©']) delete PHOTOS['©'][v.reg]; garderPhotos(); flotte(); resume(); };
+  $('b-phx').onclick = () => { const v = courant(); delete v.photo; delete v.cr; if (v.reg && PHOTOS[v.reg]) poserPhoto(v.reg, ''); flotte(); resume(); };
   $('i-ph').onchange = async () => { const f = $('i-ph').files[0]; $('i-ph').value = ''; if (!f) return; const v = mien();
-    try { const im = await createImageBitmap(f), k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const u = c.toDataURL('image/jpeg', .8);
-      if (v.reg) { delete v.photo; PHOTOS[v.reg] = u; if (!garderPhotos()) dit(t("Plus de place sur cet appareil : la photo sert maintenant, mais ne sera pas gardée.", 'No room left on this device: the photo works now but will not be kept.')); } else v.photo = u; flotte(); maj(); }
+    try { const u = await reduire(f); if (v.reg) { delete v.photo; if (!await poserPhoto(v.reg, u, crP(v.reg))) dit(t("Plus de place sur cet appareil : la photo sert maintenant, mais ne sera pas gardée.", 'No room left on this device: the photo works now but will not be kept.')); } else v.photo = u; flotte(); maj(); }
     catch (e) { dit(t("Cette photo n'a pas pu être lue. Essaie avec un JPEG ou un PNG.", 'This photo could not be read. Try a JPEG or a PNG.')); } };
   $('b-acc').onclick = () => { montrer('accueil'); scrollTo(0, 0); };
 
@@ -4125,7 +4209,7 @@ if (!EXPORT) {
       `Hello${qui}!\nHere is the briefing for our flight on ${jour(C.d0, C.z)}. We meet at ${hm(plus(C.d0, -v.rdv), C.z)}${v.lieu ? ': ' + v.lieu : ''}.\n\nTicket, guided tour and instructions:\n${url}\n\nTo see the flight in 3D:\n${upax}\n\nSee you soon,\n${v.pil}`);
     const A = [], al = alertes(v);
     if (!surSite) A.push(t("<b>Avant d'envoyer :</b> ouvre cette page aux personnes qui ont le lien, depuis le menu de partage de Claude. Sinon tes passagers ne verront rien. Fais de même pour In flight PAX.", '<b>Before you send:</b> open this page to people who have the link, from Claude’s share menu. Otherwise your passengers will see nothing. Do the same for In flight PAX.'));
-    if (v.ex) A.push(t('Tu partages un exemple, avec des passagers inventés.', 'You are sharing an example, with made-up passengers.')); if (maPhoto(v)) A.push(t('Ta photo ne passe pas par le lien. Envoie le fichier HTML si tu y tiens.', 'Your photo does not travel in the link. Send the HTML file if it matters.')); if (al) A.push(al);
+    if (v.ex) A.push(t('Tu partages un exemple, avec des passagers inventés.', 'You are sharing an example, with made-up passengers.')); if (v.photo || laMienne(v)) A.push(t('Ta photo ne passe pas par le lien. Envoie le fichier HTML si tu y tiens.', 'Your photo does not travel in the link. Send the HTML file if it matters.')); if (al) A.push(al);
     $('p-av').innerHTML = A.map(x => `<p>${x}</p>`).join(''); $('p-av').hidden = !A.length; if (!$('dp').open) $('dp').showModal(); $('dp').scrollTop = 0;
   };
   $('b-part').onclick = $('b-part2').onclick = partager; $('dp-x').onclick = () => $('dp').close(); $('dp').onclick = e => { if (e.target === $('dp')) $('dp').close(); };
@@ -4140,7 +4224,7 @@ if (!EXPORT) {
     const v = courant(), son = {};
     /* la voix des lieux de ce vol part avec le fichier */
     for (const k of ['guide', ...stops(v.T).map(s => slug(s.cle))]) { const m = await charger(k); if (m) { let x = ''; const o = new Uint8Array(m.brut); for (let i = 0; i < o.length; i += 32768) x += String.fromCharCode(...o.subarray(i, i + 32768)); son[lang + '/' + k] = btoa(x); } }
-    const {W, ...r} = v, {pax, main, ...w} = W, one = {...r, W: w, lang, ex: '', exen: '', lab: '', paxUrl: lienPax(v, lang), photo: maPhoto(v), cr: monCredit(v), voix: Object.keys(son).length ? son : null};
+    const {W, ...r} = v, {pax, main, ...w} = W, one = {...r, W: w, lang, ex: '', exen: '', lab: '', paxUrl: lienPax(v, lang), photo: await enData(maPhoto(v)), cr: monCredit(v), voix: Object.keys(son).length ? son : null};
     /* seulement les photos qui servent : le fichier reste léger à envoyer */
     const im = new Set(['wing', AVIONS[v.av].photo, ...(v.av === 'DA40' ? ['under', 'sunrise'] : []), ...stops(v.T).map(s => s.img)]), imgs = 'const IMG = ' + JSON.stringify(Object.fromEntries(Object.entries(IMG).filter(([k]) => im.has(k)))) + ';';
     return '<!DOCTYPE html>\n<html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>In Flight Briefing</title>' + $('polices').outerHTML + $('style').outerHTML + '</head><body><div id="shell">' + SHELL + '</div><script>const EXPORT=' + JSON.stringify(one).replace(/</g, '\\u003c') + ';<\/script>' + [...document.querySelectorAll('script[data-pack]')].map(s => s.id === 'imgs' ? '<script data-pack id="imgs">' + imgs + '<\/script>' : s.outerHTML).join('') + '</body></html>';

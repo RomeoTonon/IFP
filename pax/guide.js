@@ -27,7 +27,7 @@ const IC={clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>'
 const sec=()=>secure&&!ap;let ap=false,on=false,at=0,max=0,cut=null,gps='',msg='',tick=0,sig='';
 const L=()=>load('blang','fr')==='en'?'en':'fr',brief=()=>conf.brief!==false;
 const list=(a,s)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+s+a.at(-1);
-const vol=t=>{const r=api.route(),A=r.wps[0],B=r.wps.at(-1),T=conf.trip||{},same=A.name===B.name,mid=r.wps.slice(1,-1).map(w=>w.name).filter(n=>n&&!/^(Point \d+|.)$/.test(n)).slice(0,3),min=Math.round(api.est()),lc=L()==='en'?'en-GB':'fr';let h='';
+const vol=t=>{const r=api.route(),A=r.wps[0],B=r.wps.at(-1),T=conf.trip||{},same=A.name===B.name,mid=r.wps.slice(1,-1).map(w=>w.name).filter(n=>n&&!api.TECH.test(n)).slice(0,3),min=Math.round(api.est()),lc=L()==='en'?'en-GB':'fr';let h='';
   h+=`<div class="hd"><h1>${esc(t.hi)}${T.n?.length?`,<br>${esc(list(T.n,t.and))}`:''}</h1><button type="button" class="lg" data-g="lang">${t.lg}</button></div><p class="tr">${esc((same?t.loop(A.name):t.go(A.name,B.name))+(mid.length?t.via+list(mid,t.and):''))}</p>`;
   const km=`${api.nf(r.km)} km`;
   if(T.d){const d=new Intl.DateTimeFormat(lc,{weekday:'long',day:'numeric',month:'long',timeZone:A.tz||undefined}).format(T.d);h+=`<div class="wh"><p>${esc(d[0].toUpperCase()+d.slice(1))}</p><div class="tm"><b>${api.clock(T.d,A.tz)}</b><em>${api.hm(min)}, ${km}</em><b>${api.clock(T.d+min*6e4,B.tz)}</b><span>${t.dep}</span><span>${same?t.ret:t.arr}</span></div></div>`}else h+=`<div class="wh"><div class="tm" style="margin:0"><b>${api.hm(min)}</b><em style="border:0"></em><b>${km}</b><span>${t.fl}</span><span>${t.di}</span></div></div>`;
