@@ -1,0 +1,29 @@
+name: Update site from zip
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip', '.github/workflows/update-site.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls in-flight-site*.zip 2>/dev/null | head -1)
+          [ -n "$f" ] || exit 0
+          unzip -q "$f" -d /tmp/site
+          test -f /tmp/site/index.html && test -f /tmp/site/pax/app.js
+          git rm -rq --ignore-unmatch pax pilote '*.zip'
+          cp -a /tmp/site/. .
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Update the In flight site"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
