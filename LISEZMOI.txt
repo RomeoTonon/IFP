@@ -1,0 +1,43 @@
+IN FLIGHT : deux apps sur un seul site
+
+  /              Accueil des pilotes : c'est le lien à donner aux pilotes
+  /pax/#...      Accueil guidé d'un passager : un lien et un code QR par vol, créés par le pilote
+  /#b...         Page à lire (In Flight Briefing) : billet et consignes
+  /?atelier      Atelier d'In Flight Briefing : import d'un navlog, mode présentation
+
+1. METTRE EN LIGNE, une seule fois
+   Déposez tout ce dossier sur un hébergement en https : Netlify, GitHub Pages ou votre site.
+   Le https est obligatoire : sans lui, iOS et Android refusent le GPS et le mode hors connexion.
+   Gardez les noms de dossiers : les deux apps se retrouvent grâce à eux.
+
+2. LE PILOTE
+   Il ouvre l'adresse du site et touche « Préparer un vol ». Route tapée (EBCI Dinant EBNM EBCI) ou fichier ForeFlight :
+   dans ForeFlight, Send To, partager le fichier FPL, Enregistrer dans Fichiers.
+   « Créer le code QR » donne le code et le lien de ce vol. Chaque pilote garde ses vols sur son propre appareil.
+   Les liens contiennent les prénoms, la date et le lieu : seulement pour vos passagers.
+
+3. LE PASSAGER, AU SOL ET AVEC DU RÉSEAU
+   Il scanne le code et se laisse guider : son vol, le briefing animé, puis l'app.
+   Le vol se copie tout seul pendant le briefing (15 à 35 Mo). Il autorise la position, puis touche « Entrer dans l'app ».
+   Quand l'écran dit « Tout est prêt », le mode avion suffit.
+   Scanné la veille, le code montre un aperçu. Le suivi GPS démarre tout seul deux heures avant le départ, app ouverte.
+   Sur iPhone, gardez l'app là où elle a été préparée : Safari et l'écran d'accueil ont des mémoires séparées.
+   Un iPad Wi-Fi seul n'a pas de GPS.
+
+4. SANS AUCUNE CONNEXION AU TERRAIN
+   Un ordinateur avec Node.js peut servir l'app sur son propre Wi-Fi : dans pax/, node serveur.js EBCI EBNM EBCI
+   Il relaie aussi XGPS, XATT (UDP 49002) et GDL90 (UDP 4000). Le GPS des téléphones, lui, demande le https.
+
+MISE À JOUR : changez le numéro de version dans pax/sw.js et sw.js.
+ANECDOTES : ajoutez les vôtres dans pax/pois.js.
+
+Pour le confort des passagers seulement. Ne pas utiliser pour la navigation. Le briefing complète celui du pilote.
+Nuages décoratifs. Sans photos ni relief téléchargés, le sol est dessiné et simplifié. Avions en silhouettes simplifiées, sans lien avec les écoles ni les constructeurs.
+Carte de Belgique : © contributeurs OpenStreetMap, licence ODbL (opendatacommons.org/licenses/odbl), extrait du 2 novembre 2015,
+  via weRbelgium/BelgiumMaps.OpenStreetMap et Geofabrik. Ailleurs : Natural Earth. Villes : GeoNames (CC BY 4.0). Pistes : OurAirports.
+
+VRAI SOL
+Alpes embarquées : photos IGN, BD ORTHO (Licence Ouverte 2.0), relief Terrain Tiles (Tilezen), repris de l'app Altos.
+Chargés au moment d'emporter un vol : Service public de Wallonie, orthophotos (CC BY 4.0) ; Digitaal Vlaanderen, orthophotos ;
+  IGN France ; "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)" (CC BY 4.0) ;
+  relief Terrain Tiles (Tilezen), dont EU-DEM produit avec un financement de l'Union européenne.
